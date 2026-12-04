@@ -1,5 +1,48 @@
 # Changelog
 
+## v2026-11-29.1-addon.1
+
+#### Good to know after updating
+
+Most installations need to do nothing. A few things behave differently:
+
+- **Trusted Types are enforced.** Browsers that support them now block HTML that does not go through DOCSight's policy, instead of only reporting it in the console. ([itsDNNS/docsight#1252](https://github.com/itsDNNS/docsight/pull/1252), [itsDNNS/docsight#1137](https://github.com/itsDNNS/docsight/issues/1137))
+- **Community modules** keep the previous report-only mode while one of them runs JavaScript or serves its own routes without declaring `"trustedTypes": true` in its manifest. The log names the module and Doctor shows a warning (`modules.trusted_types`). Module authors: DOCSight v2026-11-22.1 and older reject manifests with this field, so raise `minAppVersion` when you add it. See [Modules](https://github.com/itsDNNS/docsight/wiki/Modules). ([itsDNNS/docsight#1252](https://github.com/itsDNNS/docsight/pull/1252))
+- **Community module updates show up right away.** After a module update the browser loads the module's new files instead of the copies the app cached for offline use. Module authors: raise the manifest `version` whenever your files change. ([itsDNNS/docsight#1253](https://github.com/itsDNNS/docsight/pull/1253))
+
+#### Security
+
+- The `docsight` Trusted Types policy loads before any script that writes HTML, so inline scripts of community modules can use it too. ([itsDNNS/docsight#1252](https://github.com/itsDNNS/docsight/pull/1252))
+- `SECURITY.md` lists the Content-Security-Policy DOCSight actually sends. ([itsDNNS/docsight#1252](https://github.com/itsDNNS/docsight/pull/1252))
+
+#### Fixes
+
+- A community module whose manifest has an invalid `type` no longer stops module discovery; it is skipped like any other invalid module. ([itsDNNS/docsight#1252](https://github.com/itsDNNS/docsight/pull/1252))
+- The check for community modules with inline JavaScript covers every template file a module can render, not only `.html` files. ([itsDNNS/docsight#1252](https://github.com/itsDNNS/docsight/pull/1252))
+- Doctor skips community modules that DOCSight does not load (invalid manifests, duplicate IDs, IDs of built-in modules), so it no longer warns about them. ([itsDNNS/docsight#1252](https://github.com/itsDNNS/docsight/pull/1252))
+- The offline app caches module files whose version contains a quote under the right address. ([itsDNNS/docsight#1253](https://github.com/itsDNNS/docsight/pull/1253))
+
+#### Dependencies
+
+- certifi 2026.11.20, pypdf 7.1.1 and soupsieve 4.1.3; pyyaml 6.0.4 for the test suite. ([itsDNNS/docsight#1169](https://github.com/itsDNNS/docsight/pull/1169), [itsDNNS/docsight#1250](https://github.com/itsDNNS/docsight/pull/1250))
+- CI uses astral-sh/setup-uv 10.4.0. ([itsDNNS/docsight#1251](https://github.com/itsDNNS/docsight/pull/1251))
+
+#### Container images
+
+- `ghcr.io/itsdnns/docsight:v2026-11-29.1`
+- `ghcr.io/itsdnns/docsight:stable`
+- `ghcr.io/itsdnns/docsight:latest`
+
+Use `stable` to follow releases only; `latest` also follows changes on `main`.
+
+#### Support the project
+
+If DOCSight helps you understand and document your connection, you can support its continued development through [Ko-fi](https://ko-fi.com/itsdnns), [GitHub Sponsors](https://github.com/sponsors/itsDNNS) or [PayPal](https://paypal.me/itsDNNS).
+
+**Full diff:** https://github.com/itsDNNS/docsight/compare/v2026-11-22.1...v2026-11-29.1
+
+[Upstream release notes](https://github.com/itsDNNS/docsight/releases/tag/v2026-11-29.1)
+
 ## v2026-11-18.1-addon.1
 
 #### Important: API tokens are limited to what integrations need
